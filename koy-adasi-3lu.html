@@ -1,0 +1,439 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geleneksel Köy Konut Adası — 3D Detaylı Model</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root { --background:#f5f6f8; --foreground:#14181f; --card:#ffffff; --border:#d8dde6; --primary:#b45309; --primary-foreground:#ffffff; --secondary:#eceff4; --secondary-foreground:#1f2937; --muted-foreground:#5b6472; }
+    html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
+    #viewport { touch-action: none; cursor: grab; }
+    #viewport:active { cursor: grabbing; }
+    .cam-btn[data-active="true"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased flex flex-col h-full select-none">
+
+  <header class="shrink-0 border-b border-[var(--border)] bg-[var(--card)] px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2 min-w-0">
+      <div class="w-2.5 h-2.5 rounded-full bg-[var(--primary)] shrink-0"></div>
+      <h1 class="text-sm font-semibold truncate">Geleneksel Köy Konut Adası — Kiremit Kırma Çatılı 6 × 14×8 · Otopark · Yeşil Alan · 7m Yol</h1>
+    </div>
+    <div class="flex items-center gap-1 overflow-x-auto py-0.5">
+      <button data-cam="iso" data-active="true" class="cam-btn text-xs px-2.5 py-1 rounded border border-[var(--border)] whitespace-nowrap">3D Kuşbakışı</button>
+      <button data-cam="parking" class="cam-btn text-xs px-2.5 py-1 rounded border border-[var(--border)] whitespace-nowrap">Otopark &amp; Giriş</button>
+      <button data-cam="garden" class="cam-btn text-xs px-2.5 py-1 rounded border border-[var(--border)] whitespace-nowrap">Arka Bahçe &amp; Çardak</button>
+      <button data-cam="street" class="cam-btn text-xs px-2.5 py-1 rounded border border-[var(--border)] whitespace-nowrap">7m Köy Sokağı</button>
+      <button data-cam="top" class="cam-btn text-xs px-2.5 py-1 rounded border border-[var(--border)] whitespace-nowrap">Üstten Plan</button>
+      <button id="qrBtn" class="text-xs px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium whitespace-nowrap">QR Kod</button>
+    </div>
+  </header>
+
+  <div class="flex-1 min-h-0 flex flex-col md:flex-row relative">
+    <div class="flex-1 min-w-0 min-h-0 relative">
+      <canvas id="viewport" class="w-full h-full block"></canvas>
+
+      <div class="absolute bottom-3 left-3 right-3 md:right-auto bg-[var(--card)]/92 backdrop-blur border border-[var(--border)] rounded-lg px-3 py-2 shadow-sm flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+        <label class="flex items-center gap-2">
+          <span class="text-[var(--muted-foreground)]">Güneş</span>
+          <input id="sunSlider" type="range" min="0" max="360" value="135" class="w-24 accent-[var(--primary)]" />
+          <span id="sunVal" class="font-mono w-8">135°</span>
+        </label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input id="carsToggle" type="checkbox" checked class="accent-[var(--primary)]" /><span>Araçlar</span></label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input id="treesToggle" type="checkbox" checked class="accent-[var(--primary)]" /><span>Ağaçlar</span></label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input id="shadowToggle" type="checkbox" checked class="accent-[var(--primary)]" /><span>Gölge</span></label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input id="wireToggle" type="checkbox" checked class="accent-[var(--primary)]" /><span>Kontur</span></label>
+        <span class="text-[var(--muted-foreground)] hidden sm:inline">Sol: Döndür · Sağ: Kaydır · Tekerlek: Yakınlaş</span>
+      </div>
+    </div>
+
+    <aside class="w-full md:w-72 shrink-0 border-t md:border-t-0 md:border-l border-[var(--border)] bg-[var(--card)] overflow-y-auto p-3 space-y-3 text-xs">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-semibold">Geleneksel Köy Mimarisi</h2>
+        <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">1:1 Ölçek</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div class="p-2 rounded border border-[var(--border)] bg-[var(--background)]"><div class="text-[var(--muted-foreground)]">Çatı Tipi</div><div class="font-semibold mt-0.5">Kırma Kiremit</div></div>
+        <div class="p-2 rounded border border-[var(--border)] bg-[var(--background)]"><div class="text-[var(--muted-foreground)]">Dizilim</div><div class="font-semibold mt-0.5">2×3 (Orta 3m Geri)</div></div>
+        <div class="p-2 rounded border border-[var(--border)] bg-[var(--background)]"><div class="text-[var(--muted-foreground)]">Otopark</div><div class="font-semibold mt-0.5">2 Cep · 16 Araç</div></div>
+        <div class="p-2 rounded border border-[var(--border)] bg-[var(--background)]"><div class="text-[var(--muted-foreground)]">Çevre Yolları</div><div class="font-semibold mt-0.5">4 Cephe × 7,0 m</div></div>
+      </div>
+
+      <div class="space-y-1.5 border-t border-[var(--border)] pt-2.5 text-[var(--muted-foreground)]">
+        <div class="font-semibold text-[var(--foreground)]">Eski Usül Cephe &amp; Çatı Detayları</div>
+        <ul class="list-disc pl-4 space-y-1 leading-relaxed">
+          <li><strong>Kırma Alaturka Kiremit Çatı:</strong> 65 cm geniş ahşap saçaklar, açıkta ahşap mertek uçları ve koyu kiremit mahyalar.</li>
+          <li><strong>Geleneksel Köy Cephesi:</strong> Sıcak krem kireç sıva, doğal köy taşı subasman ve şaşırtmalı köşe taşları, ahşap kat hatılları.</li>
+          <li><strong>Pencere &amp; Girişler:</strong> Kabartma söveli ahşap doğramalar, enine-boyuna kayıtlı camlar, zeytin yeşili ahşap kepenkler, ferforje balkon korkulukları ve kiremitli ahşap giriş sundurmaları.</li>
+          <li><strong>Köy Peyzajı:</strong> Doğal taş yaya yolları, orta yeşil alanda ahşap çardak &amp; banklar, ferforje köy fenerleri ve 23 ağaç.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <div id="qrModal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded-xl max-w-sm w-full p-4 space-y-3 shadow-xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-sm font-semibold">Jüri / Mobil QR Kod</h3>
+        <button id="qrClose" class="text-xs px-2 py-1 rounded border border-[var(--border)]">Kapat</button>
+      </div>
+      <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+        Bu <code>qr_site</code> klasörünü <strong>Netlify Drop</strong> (app.netlify.com/drop) veya GitHub Pages'e yükleyip çıkan linki aşağıya yapıştırarak posterin için QR kodu indirebilirsin.
+      </p>
+      <input id="qrUrlInput" type="url" placeholder="https://senin-siten.netlify.app" class="w-full text-xs px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--background)]" />
+      <div class="flex justify-center bg-white p-3 rounded-lg border border-[var(--border)]">
+        <img id="qrImg" alt="QR Kod" class="w-48 h-48 object-contain" />
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <button id="qrGenBtn" class="flex-1 text-xs px-3 py-1.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">QR Güncelle</button>
+        <a id="qrDl" download="koy_adasi_3d_qr.png" target="_blank" class="flex-1 text-center text-xs px-3 py-1.5 rounded border border-[var(--border)] font-medium">PNG İndir</a>
+      </div>
+    </div>
+  </div>
+<script>
+const MAT = {
+  lime:    [.94,.89,.80,1,.06,.01],
+  stone:   [.60,.54,.45,1,.06,.02],
+  sove:    [.87,.81,.71,1,.08,.02],
+  timD:    [.37,.23,.14,1,.14,.03],
+  timW:    [.53,.34,.20,1,.16,.04],
+  shut:    [.35,.44,.34,1,.12,.02],
+  tile:    [.71,.34,.22,1,.16,.04],
+  ridge:   [.56,.25,.16,1,.14,.03],
+  iron:    [.14,.15,.17,1,.45,.15],
+  glass:   [.26,.39,.47,1,.90,.55],
+  frost:   [.66,.73,.76,1,.35,.18],
+  rev:     [.85,.79,.70,1,.05,.01],
+  lawn:    [.44,.62,.35,1,.04,.01],
+  hedge:   [.26,.45,.22,1,.05,.01],
+  road:    [.30,.31,.34,1,.08,.03],
+  parkA:   [.37,.38,.41,1,.08,.03],
+  cobble:  [.79,.75,.67,1,.08,.02],
+  curb:    [.64,.60,.54,1,.08,.02],
+  mark:    [.94,.93,.90,1,.08,.02],
+  c1:      [.28,.50,.25,1,.06,.01],
+  c2:      [.37,.56,.28,1,.06,.01],
+  trunk:   [.40,.28,.19,1,.05,.01],
+  carW:    [.91,.91,.90,1,.65,.25],
+  carS:    [.64,.66,.69,1,.75,.30],
+  carD:    [.20,.23,.27,1,.70,.28],
+  carB:    [.23,.37,.50,1,.70,.28],
+  base:    [.88,.86,.82,1,.05,.01],
+  lamp:    [.99,.92,.72,1,.50,.10]
+};
+
+function buildAda(showCars, showTrees) {
+  const oP=[],oN=[],oC=[],oS=[], shP=[], lnP=[];
+  const P3 = (x,y,z) => [x, z, -y];
+  function tri(mk,a,b,c,sh=false){
+    const m=MAT[mk], ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2], vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];
+    let nx=uy*vz-uz*vy, ny=uz*vx-ux*vz, nz=ux*vy-uy*vx;
+    const nl=Math.hypot(nx,ny,nz)||1; nx/=nl; ny/=nl; nz/=nl;
+    for(const v of[a,b,c]){ oP.push(v[0],v[1],v[2]); oN.push(nx,ny,nz); oC.push(m[0],m[1],m[2],m[3]); oS.push(m[4],m[5]); }
+    if(sh) shP.push(a[0],a[1],a[2], b[0],b[1],b[2], c[0],c[1],c[2]);
+  }
+  const quad=(mk,a,b,c,d,sh=false)=>{ tri(mk,a,b,c,sh); tri(mk,a,c,d,sh); };
+  const line=(a,b)=>lnP.push(a[0],a[1],a[2], b[0],b[1],b[2]);
+  function box(mk,x0,x1,y0,y1,z0,z1,sh=false){
+    quad(mk,P3(x0,y0,z0),P3(x1,y0,z0),P3(x1,y0,z1),P3(x0,y0,z1),sh);
+    quad(mk,P3(x1,y1,z0),P3(x0,y1,z0),P3(x0,y1,z1),P3(x1,y1,z1),sh);
+    quad(mk,P3(x1,y0,z0),P3(x1,y1,z0),P3(x1,y1,z1),P3(x1,y0,z1),sh);
+    quad(mk,P3(x0,y1,z0),P3(x0,y0,z0),P3(x0,y0,z1),P3(x0,y1,z1),sh);
+    quad(mk,P3(x0,y0,z1),P3(x1,y0,z1),P3(x1,y1,z1),P3(x0,y1,z1),sh);
+    quad(mk,P3(x0,y1,z0),P3(x1,y1,z0),P3(x1,y0,z0),P3(x0,y0,z0),sh);
+  }
+  function ebox(mk,A,T,N,s0,s1,d0,d1,z0,z1,sh=false){
+    const p00=[A[0]+T[0]*s0+N[0]*d0,A[1]+T[1]*s0+N[1]*d0], p10=[A[0]+T[0]*s1+N[0]*d0,A[1]+T[1]*s1+N[1]*d0];
+    const p11=[A[0]+T[0]*s1+N[0]*d1,A[1]+T[1]*s1+N[1]*d1], p01=[A[0]+T[0]*s0+N[0]*d1,A[1]+T[1]*s0+N[1]*d1];
+    quad(mk,P3(p01[0],p01[1],z0),P3(p11[0],p11[1],z0),P3(p11[0],p11[1],z1),P3(p01[0],p01[1],z1),sh);
+    quad(mk,P3(p10[0],p10[1],z0),P3(p00[0],p00[1],z0),P3(p00[0],p00[1],z1),P3(p10[0],p10[1],z1),sh);
+    quad(mk,P3(p11[0],p11[1],z0),P3(p10[0],p10[1],z0),P3(p10[0],p10[1],z1),P3(p11[0],p11[1],z1),sh);
+    quad(mk,P3(p00[0],p00[1],z0),P3(p01[0],p01[1],z0),P3(p01[0],p01[1],z1),P3(p00[0],p00[1],z1),sh);
+    quad(mk,P3(p01[0],p01[1],z1),P3(p11[0],p11[1],z1),P3(p10[0],p10[1],z1),P3(p00[0],p00[1],z1),sh);
+    quad(mk,P3(p00[0],p00[1],z0),P3(p10[0],p10[1],z0),P3(p11[0],p11[1],z0),P3(p01[0],p01[1],z0),sh);
+  }
+  function wq(mk,A,T,N,s0,s1,z0,z1,d,sh=false){
+    if(s1-s0<1e-3||z1-z0<1e-3) return;
+    quad(mk,P3(A[0]+T[0]*s0+N[0]*d,A[1]+T[1]*s0+N[1]*d,z0),P3(A[0]+T[0]*s1+N[0]*d,A[1]+T[1]*s1+N[1]*d,z0),P3(A[0]+T[0]*s1+N[0]*d,A[1]+T[1]*s1+N[1]*d,z1),P3(A[0]+T[0]*s0+N[0]*d,A[1]+T[1]*s0+N[1]*d,z1),sh);
+  }
+
+  const adaX0=-38,adaX1=38,adaY0=-20,adaY1=20,sw=1.8,rw=7,om=1.5;
+  const swX0=adaX0-sw,swX1=adaX1+sw,swY0=adaY0-sw,swY1=adaY1+sw;
+  const rdX0=swX0-rw,rdX1=swX1+rw,rdY0=swY0-rw,rdY1=swY1+rw;
+  const totX0=rdX0-om,totX1=rdX1+om,totY0=rdY0-om,totY1=rdY1+om;
+  const zB=-1.2,zR=0,zW=.15,zL=.16, pk1X0=-28.25,pk1X1=-7.75,pk2X0=7.75,pk2X1=28.25,pkY0=14.6;
+
+  // 1. Base, 7m Roads, Markings & Natural Stone Sidewalks
+  box("base",totX0,totX1,totY0,totY1,zB,zR-.02);
+  box("road",totX0,totX1,totY0,totY1,zR-.02,zR);
+  box("cobble",totX0,totX1,totY0,rdY0,zR,zW); box("cobble",totX0,totX1,rdY1,totY1,zR,zW);
+  box("cobble",totX0,rdX0,rdY0,rdY1,zR,zW);  box("cobble",rdX1,totX1,rdY0,rdY1,zR,zW);
+  const midN=swY1+3.5,midS=swY0-3.5,midW=swX0-3.5,midE=swX1+3.5;
+  for(let x=rdX0+3;x<rdX1-3;x+=6){box("mark",x,x+2.8,midN-.09,midN+.09,zR,zR+.015);box("mark",x,x+2.8,midS-.09,midS+.09,zR,zR+.015);}
+  for(let y=rdY0+3;y<rdY1-3;y+=6){box("mark",midW-.09,midW+.09,y,y+2.8,zR,zR+.015);box("mark",midE-.09,midE+.09,y,y+2.8,zR,zR+.015);}
+  for(let s=0;s<6;s++){const o=-2.4+s*.95;box("mark",swX0-4,swX0-1.2,midN+o-.22,midN+o+.22,zR,zR+.016);box("mark",swX1+1.2,swX1+4,midN+o-.22,midN+o+.22,zR,zR+.016);box("mark",swX0-4,swX0-1.2,midS+o-.22,midS+o+.22,zR,zR+.016);box("mark",swX1+1.2,swX1+4,midS+o-.22,midS+o+.22,zR,zR+.016);}
+
+  // 2. Sidewalk Platform & 2 Symmetric Recessed Parking Bays
+  box("curb",swX0,swX1,swY0,pkY0,zR,zW); box("cobble",swX0+.18,swX1-.18,swY0+.18,pkY0,zR,zW+.01);
+  for(const[a,b]of[[swX0,pk1X0],[pk1X1,pk2X0],[pk2X1,swX1]]){box("curb",a,b,pkY0,swY1,zR,zW);box("cobble",a+.18,b-.18,pkY0,swY1-.18,zR,zW+.01);}
+  for(const[bx0,bx1]of[[pk1X0,pk1X1],[pk2X0,pk2X1]]){
+    box("parkA",bx0,bx1,pkY0,swY1,zR,zR+.02); box("cobble",bx0-.5,bx1+.5,pkY0-1.8,pkY0,zW,zW+.02);
+    const swS=(bx1-bx0-.5)/8;
+    for(let s=0;s<=8;s++){const lx=bx0+.25+s*swS;box("mark",lx-.06,lx+.06,pkY0+.25,adaY1-.1,zR+.02,zR+.035);}
+    for(let s=0;s<8;s++){const scx=bx0+.25+(s+.5)*swS;box("curb",scx-.8,scx+.8,pkY0+.65,pkY0+.83,zR+.02,zR+.14);}
+  }
+  box("lawn",adaX0,adaX1,adaY0,pkY0-1.8,zW,zL+.02);
+  box("lawn",adaX0,pk1X0-.6,pkY0-1.8,adaY1,zW,zL+.02);
+  box("lawn",pk1X1+.6,pk2X0-.6,pkY0-1.8,adaY1,zW,zL+.02);
+  box("lawn",pk2X1+.6,adaX1,pkY0-1.8,adaY1,zW,zL+.02);
+  box("hedge",pk1X1+.8,pk2X0-.8,adaY1-.9,adaY1-.2,zL,zL+.55);
+  box("hedge",adaX0+.4,pk1X0-.8,adaY1-.9,adaY1-.2,zL,zL+.55);
+  box("hedge",pk2X1+.8,adaX1-.4,adaY1-.9,adaY1-.2,zL,zL+.55);
+
+  // 3. 6 x Traditional Village 14x8 3-Story Houses (Symmetric: ONLY Middle Unit Recessed 3m + Terracotta Hip Roof!)
+  for(const[x0,y0,shL,shR]of[[-30,-5.5,false,true],[-22,-8.5,true,true],[-14,-5.5,true,false],[6,-5.5,false,true],[14,-8.5,true,true],[22,-5.5,true,false]]){
+    const w=8,d=14,zG=zL+.02,pT=zG+.55,bT=pT+9.0,rD=.22;
+    const plL=shL?x0:x0-.06, plR=shR?x0+w:x0+w+.06;
+    box("stone",plL,plR,y0-.06,y0+d+.06,zG-.04,pT,true);
+    box("sove",plL,plR,y0-.08,y0+d+.08,pT-.06,pT+.03);
+    box("timD",x0+.24,x0+w-.24,y0+.24,y0+d-.24,pT,bT);
+    for(let f=1;f<=2;f++){const zb=pT+f*3;box("timD",shL?x0:x0-.06,shR?x0+w:x0+w+.06,y0-.06,y0+d+.06,zb-.14,zb+.03);}
+    // Stone corner quoins
+    for(let q=0;q<14;q++){
+      const qz0=pT+.15+q*.62, qz1=qz0+.42; if(qz1>bT-.2)break;
+      const qL=(q%2===0)?.52:.34;
+      if(!shL){box("stone",x0-.04,x0+qL,y0-.04,y0+.34,qz0,qz1);box("stone",x0-.04,x0+qL,y0+d-.34,y0+d+.04,qz0,qz1);}
+      if(!shR){box("stone",x0+w-qL,x0+w+.04,y0-.04,y0+.34,qz0,qz1);box("stone",x0+w-qL,x0+w+.04,y0+d-.34,y0+d+.04,qz0,qz1);}
+    }
+
+    const vs=[[x0,y0],[x0+w,y0],[x0+w,y0+d],[x0,y0+d]];
+    const eO=[
+      [[.9,3.1,"b"],[5.1,7.1,"l"]],
+      shR?[]:[[1.4,4.6,"l"],[7,9,"b"],[10.8,13,"l"]],
+      [[1.35,2.4,"e"],[4.9,7.1,"l"]],
+      shL?[]:[[.9,2.6,"b"],[4.4,5.2,"w"],[8.3,10.3,"s"]]
+    ];
+    for(let ei=0;ei<4;ei++){
+      const A=vs[ei],C=vs[(ei+1)%4],len=Math.hypot(C[0]-A[0],C[1]-A[1]),T=[(C[0]-A[0])/len,(C[1]-A[1])/len],N=[T[1],-T[0]];
+      line(P3(A[0],A[1],pT),P3(A[0],A[1],bT));
+      for(let f=0;f<3;f++){
+        const fz0=pT+f*3,fz1=fz0+3; let cur=0;
+        for(const[s0,s1,k]of eO[ei]){
+          const ow=s1-s0; if(s0>cur+1e-3) wq("lime",A,T,N,cur,s0,fz0,fz1,0,true);
+          let oz0=fz0+.90,oz1=fz0+2.38,bl=false,ba=false,dr=false;
+          if(k==="l"){oz0=fz0+.16;oz1=fz0+2.42;bl=true;}else if(k==="w"){oz0=fz0+1.75;oz1=fz0+2.34;ba=true;}else if(k==="s"){oz0=fz0+.45;oz1=fz0+2.55;}
+          else if(k==="e"){if(f===0){oz0=fz0;oz1=fz0+2.45;dr=true;}else{oz0=fz0+.85;oz1=fz0+2.38;}}
+          if(oz0>fz0+1e-3)wq("lime",A,T,N,s0,s1,fz0,oz0,0,true);
+          if(fz1>oz1+1e-3)wq("lime",A,T,N,s0,s1,oz1,fz1,0,true);
+          // Söve surround
+          const sv=.12;
+          ebox("sove",A,T,N,s0-sv,s0,0,.04,oz0,oz1+sv); ebox("sove",A,T,N,s1,s1+sv,0,.04,oz0,oz1+sv);
+          ebox("sove",A,T,N,s0-sv-.04,s1+sv+.04,0,.06,oz1,oz1+sv+.04);
+          // Timber frame
+          const fd0=-rD+.02,fd1=-rD+.11,fw=.07;
+          ebox("timD",A,T,N,s0,s0+fw,fd0,fd1,oz0,oz1); ebox("timD",A,T,N,s1-fw,s1,fd0,fd1,oz0,oz1); ebox("timD",A,T,N,s0,s1,fd0,fd1,oz1-fw,oz1);
+          if(dr){
+            const ty=oz0+2.02;
+            ebox("timW",A,T,N,s0+fw,s1-fw,fd0+.01,fd1-.02,oz0,ty-.04);
+            ebox("timD",A,T,N,s0+.18,s1-.18,fd1-.02,fd1+.02,oz0+.25,oz0+.92);
+            ebox("timD",A,T,N,s0+.18,s1-.18,fd1-.02,fd1+.02,oz0+1.08,ty-.18);
+            ebox("glass",A,T,N,s0+fw,s1-fw,fd0+.02,fd0+.06,ty+.04,oz1-fw);
+            // Sloped terracotta tiled entrance awning + timber brackets + stone steps
+            const as0=Math.max(.1,s0-.45), as1=Math.min(len-.1,s1+.45), zWT=oz1+.52, zO=zWT-.36, pr=1.25;
+            const w0=[A[0]+T[0]*as0,A[1]+T[1]*as0], w1=[A[0]+T[0]*as1,A[1]+T[1]*as1], o0=[w0[0]+N[0]*pr,w0[1]+N[1]*pr], o1=[w1[0]+N[0]*pr,w1[1]+N[1]*pr];
+            quad("tile",P3(o0[0],o0[1],zO+.1),P3(o1[0],o1[1],zO+.1),P3(w1[0],w1[1],zWT+.1),P3(w0[0],w0[1],zWT+.1),true);
+            quad("timD",P3(w0[0],w0[1],zWT),P3(w1[0],w1[1],zWT),P3(o1[0],o1[1],zO),P3(o0[0],o0[1],zO));
+            quad("timD",P3(o0[0],o0[1],zO),P3(o1[0],o1[1],zO),P3(o1[0],o1[1],zO+.1),P3(o0[0],o0[1],zO+.1));
+            ebox("timD",A,T,N,as0+.14,as0+.24,0,pr-.18,zO-.12,zO); ebox("timD",A,T,N,as1-.24,as1-.14,0,pr-.18,zO-.12,zO);
+            ebox("stone",A,T,N,s0-.38,s1+.38,.04,1.25,zG,zG+.18); ebox("stone",A,T,N,s0-.38,s1+.38,.04,.88,zG+.18,zG+.36); ebox("stone",A,T,N,s0-.38,s1+.38,.04,.52,zG+.36,pT);
+          }else{
+            ebox("timD",A,T,N,s0,s1,fd0,fd1,oz0,oz0+fw);
+            const pn=ow>=2.8?4:(ow>=1.9?3:(ow>=1?2:1));
+            for(let p=1;p<pn;p++){const ms=s0+ow*p/pn; ebox("timD",A,T,N,ms-.025,ms+.025,fd0,fd1,oz0+fw,oz1-fw);}
+            if(!ba){const hb=bl?oz0+1.68:oz0+(oz1-oz0)*.62; ebox("timD",A,T,N,s0+fw,s1-fw,fd0+.01,fd1,hb-.02,hb+.02);}
+            ebox(ba?"frost":"glass",A,T,N,s0+fw,s1-fw,fd0+.02,fd0+.05,oz0+fw,oz1-fw);
+            if(!bl) ebox("sove",A,T,N,s0-.14,s1+.14,-rD+.02,.10,oz0-.07,oz0+.02);
+            // Sage-olive open wooden shutters
+            if(!ba&&!bl&&ow>=.95&&ow<=2.4){
+              const shW=Math.min(.55,ow*.38);
+              if(s0-sv-shW>.15) ebox("shut",A,T,N,s0-sv-shW,s0-sv-.02,.02,.08,oz0+.02,oz1-.02);
+              if(s1+sv+shW<len-.15) ebox("shut",A,T,N,s1+sv+.02,s1+sv+shW,.02,.08,oz0+.02,oz1-.02);
+            }
+            // Wrought-iron balcony railing
+            if(bl){
+              const rT=oz0+.98;
+              ebox("sove",A,T,N,s0-.12,s1+.12,-rD+.04,.18,oz0-.08,oz0+.04);
+              ebox("iron",A,T,N,s0-.04,s1+.04,.06,.13,rT-.04,rT+.02);
+              ebox("iron",A,T,N,s0-.04,s1+.04,.07,.12,oz0+.08,oz0+.13);
+              const pks=Math.max(6,Math.floor(ow/.2));
+              for(let pk=0;pk<=pks;pk++){const ps=s0+ow*pk/pks; ebox("iron",A,T,N,ps-.015,ps+.015,.08,.11,oz0+.04,rT);}
+            }
+          }
+          cur=s1;
+        }
+        if(len>cur+1e-3) wq("lime",A,T,N,cur,len,fz0,fz1,0,true);
+      }
+    }
+
+    // 4. TRADITIONAL TERRACOTTA HIP ROOF + OVERHANGING WOODEN EAVES (Kırma Kiremit Çatı!)
+    const eO2=.65, ex0=shL?x0:x0-eO2, ex1=shR?x0+w:x0+w+eO2, ey0=y0-eO2, ey1=y0+d+eO2;
+    const zE=bT, zR2=bT+2.45, rx=x0+w*.5, ry0=ey0+3.6, ry1=ey1-3.6;
+    box("timD",ex0,ex1,ey0,ey1,zE-.22,zE,true);
+    for(let rb=ex0+.4;rb<ex1-.3;rb+=.9){box("timW",rb-.05,rb+.05,ey0+.05,y0,zE-.30,zE-.22);box("timW",rb-.05,rb+.05,y0+d,ey1-.05,zE-.30,zE-.22);}
+    tri("tile",P3(ex0,ey0,zE),P3(ex1,ey0,zE),P3(rx,ry0,zR2),true);
+    tri("tile",P3(ex1,ey1,zE),P3(ex0,ey1,zE),P3(rx,ry1,zR2),true);
+    quad("tile",P3(ex1,ey0,zE),P3(ex1,ey1,zE),P3(rx,ry1,zR2),P3(rx,ry0,zR2),true);
+    quad("tile",P3(ex0,ey1,zE),P3(ex0,ey0,zE),P3(rx,ry0,zR2),P3(rx,ry1,zR2),true);
+    box("ridge",rx-.14,rx+.14,ry0-.1,ry1+.1,zR2-.05,zR2+.14);
+    for(let t=.2;t<=.81;t+=.2){
+      const zt=zE+(zR2-zE)*t, xE=ex1+(rx-ex1)*t, xW=ex0+(rx-ex0)*t, yS=ey0+(ry0-ey0)*t, yN=ey1+(ry1-ey1)*t;
+      box("ridge",xE-.04,xE+.04,yS,yN,zt-.02,zt+.04); box("ridge",xW-.04,xW+.04,yS,yN,zt-.02,zt+.04);
+      box("ridge",xW,xE,yS-.04,yS+.04,zt-.02,zt+.04); box("ridge",xW,xE,yN-.04,yN+.04,zt-.02,zt+.04);
+    }
+    // Crisp roof contour lines
+    line(P3(ex0,ey0,zE),P3(ex1,ey0,zE)); line(P3(ex1,ey0,zE),P3(ex1,ey1,zE));
+    line(P3(ex1,ey1,zE),P3(ex0,ey1,zE)); line(P3(ex0,ey1,zE),P3(ex0,ey0,zE));
+    line(P3(rx,ry0,zR2),P3(rx,ry1,zR2));
+    line(P3(ex0,ey0,zE),P3(rx,ry0,zR2)); line(P3(ex1,ey0,zE),P3(rx,ry0,zR2));
+    line(P3(ex0,ey1,zE),P3(rx,ry1,zR2)); line(P3(ex1,ey1,zE),P3(rx,ry1,zR2));
+
+    // Entrance stone path + apron
+    box("cobble",x0+5.17,x0+7.07,y0+14,pkY0-1.75,zL,zL+.04);
+    box("cobble",x0-(shL?0:.8),x0+8+(shR?0:.8),y0-.9,y0+14.9,zL-.02,zL+.03);
+  }
+
+  // 5. Village Stone Walkways, Traditional Wooden Pergola (Çardak), Benches & Wrought-Iron Lamps
+  box("cobble",swX0+.2,swX1-.2,-15.4,-13.4,zL,zL+.04);
+  box("cobble",-1.2,1.2,-13.4,pkY0-1.7,zL,zL+.04);
+  box("cobble",-3.2,3.2,-7.8,-3.2,zL,zL+.05);
+  const pgH=2.65;
+  for(const[px,py]of[[-2.8,-7.4],[2.62,-7.4],[-2.8,-3.78],[2.62,-3.78]]) box("timD",px,px+.18,py,py+.18,zL+.05,zL+pgH,true);
+  box("timD",-3,3,-7.4,-7.22,zL+pgH,zL+pgH+.16); box("timD",-3,3,-3.78,-3.6,zL+pgH,zL+pgH+.16);
+  for(let sl=-2.8;sl<=2.81;sl+=.56) box("timW",sl-.05,sl+.05,-7.65,-3.35,zL+pgH+.16,zL+pgH+.26,true);
+  for(const[cx,cy]of[[-1.6,-4.3],[1.6,-4.3],[-1.6,-6.7],[1.6,-6.7],[-20,-16.1],[20,-16.1]]){
+    box("iron",cx-.75,cx-.65,cy-.24,cy+.24,zL+.05,zL+.45); box("iron",cx+.65,cx+.75,cy-.24,cy+.24,zL+.05,zL+.45);
+    box("timW",cx-.85,cx+.85,cy-.26,cy+.26,zL+.45,zL+.52); box("timW",cx-.85,cx+.85,cy+.20,cy+.27,zL+.52,zL+.86);
+  }
+  for(const[lx,ly]of[[-34,20.8],[-7.2,20.8],[7.2,20.8],[34,20.8],[-30,-20.8],[-8,-20.8],[8,-20.8],[30,-20.8],[-38.8,4],[38.8,4],[0,-12.5],[0,4]]){
+    box("iron",lx-.12,lx+.12,ly-.12,ly+.12,zW,zW+.45); box("iron",lx-.06,lx+.06,ly-.06,ly+.06,zW+.45,zW+3.8);
+    box("lamp",lx-.16,lx+.16,ly-.16,ly+.16,zW+3.8,zW+4.12); box("iron",lx-.22,lx+.22,ly-.22,ly+.22,zW+4.12,zW+4.22);
+  }
+
+  // 6. Parked Cars
+  if(showCars){
+    for(const[cx,cy,cm,ns]of[[-26.7,17.4,"carW",true],[-21.7,17.4,"carD",false],[-14.2,17.4,"carS",true],[-9.2,17.4,"carB",true],[11.7,17.4,"carS",false],[16.7,17.4,"carW",true],[24.2,17.4,"carD",true]]){
+      for(const wx of[cx-.8,cx+.8]) for(const wy of[cy-1.3,cy+1.3]) box("iron",wx-.14,wx+.14,wy-.3,wy+.3,zR+.02,zR+.56);
+      box(cm,cx-.9,cx+.9,cy-2.15,cy+2.15,zR+.28,zR+.88,true);
+      const cs=ns?.22:-.22; box("glass",cx-.76,cx+.76,cy-1.05+cs,cy+1+cs,zR+.88,zR+1.38,true); box(cm,cx-.74,cx+.74,cy-.92+cs,cy+.88+cs,zR+1.36,zR+1.44);
+    }
+  }
+
+  // 7. 23 Village Trees
+  if(showTrees){
+    for(const[tx,ty,r,h,alt]of[[-34.5,15.5,2.2,5.8,0],[-34.5,6,2.4,6.4,1],[-34.5,-4.5,2.1,5.5,0],[-34,-12,2.5,6.8,1],[-33.5,-18,2,5.2,0],[-26.5,-17.8,2.3,6.2,1],[-18.5,-17.6,2.1,5.6,0],[-11,-17.5,2.4,6.5,1],[-5,-10.8,2,5.4,0],[0,-17.8,2.5,6.8,1],[11,-17.5,2.2,5.9,0],[18.5,-17.6,2.4,6.4,1],[26.5,-17.8,2.1,5.6,0],[33.5,-18,2.3,6.1,1],[-4.2,16.5,2.4,6.5,0],[4.2,16.5,2.2,5.8,1],[-3.5,6.2,2.1,5.6,0],[3.5,6.2,2.1,5.6,1],[5,-10.8,2,5.4,0],[34.5,15.5,2.3,6.2,1],[34.5,6,2.5,6.8,0],[34.5,-4.5,2.2,5.9,1],[34,-12,2.1,5.6,0]]){
+      const seg=8,tr=.18,th=h*.38,cm=alt?"c2":"c1",zb=zL+.02;
+      for(let i=0;i<seg;i++){
+        const a0=i*Math.PI*2/seg,a1=(i+1)*Math.PI*2/seg;
+        quad("trunk",P3(tx+tr*Math.cos(a0),ty+tr*Math.sin(a0),zb),P3(tx+tr*Math.cos(a1),ty+tr*Math.sin(a1),zb),P3(tx+tr*.7*Math.cos(a1),ty+tr*.7*Math.sin(a1),zb+th),P3(tx+tr*.7*Math.cos(a0),ty+tr*.7*Math.sin(a0),zb+th));
+        const z0=zb+th*.85,z1=zb+th+(h-th)*.38,z2=zb+th+(h-th)*.74,zT=zb+h,r2=r*.72;
+        const p10=P3(tx+r*Math.cos(a0),ty+r*Math.sin(a0),z1),p11=P3(tx+r*Math.cos(a1),ty+r*Math.sin(a1),z1),p20=P3(tx+r2*Math.cos(a0),ty+r2*Math.sin(a0),z2),p21=P3(tx+r2*Math.cos(a1),ty+r2*Math.sin(a1),z2);
+        tri(cm,P3(tx,ty,z0),p11,p10,true); quad(cm,p10,p11,p21,p20,true); tri(cm,p20,p21,P3(tx,ty,zT),true);
+      }
+    }
+  }
+  return { o:{p:new Float32Array(oP),n:new Float32Array(oN),c:new Float32Array(oC),s:new Float32Array(oS),cnt:oP.length/3}, sh:{p:new Float32Array(shP),cnt:shP.length/3}, ln:{p:new Float32Array(lnP),cnt:lnP.length/3} };
+}
+
+const cv=document.getElementById("viewport"), gl=cv.getContext("webgl",{antialias:true});
+const mkP=(vs,fs)=>{const p=gl.createProgram(),c=(t,s)=>{const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);return sh;};gl.attachShader(p,c(gl.VERTEX_SHADER,vs));gl.attachShader(p,c(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);return p;};
+const mainP=mkP(`attribute vec3 aP,aN;attribute vec4 aC;attribute vec2 aS;uniform mat4 uM;varying vec3 vN,vW;varying vec4 vC;varying vec2 vS;void main(){vW=aP;vN=aN;vC=aC;vS=aS;gl_Position=uM*vec4(aP,1.);}`,`precision mediump float;uniform vec3 uL,uE,uSky,uGnd;varying vec3 vN,vW;varying vec4 vC;varying vec2 vS;void main(){vec3 N=normalize(vN),L=normalize(uL),V=normalize(uE-vW);float ndl=max(dot(N,L),0.),bnc=max(dot(N,normalize(vec3(-L.x,.35,-L.z))),0.)*.18;vec3 col=vC.rgb*(mix(uGnd,uSky,N.y*.5+.5)*.50+vec3(1.,.95,.86)*(ndl*.74+bnc));vec3 H=normalize(L+V);float sp=pow(max(dot(N,H),0.),mix(12.,88.,vS.x))*vS.x*.48;gl_FragColor=vec4(col+vec3(1.,.95,.86)*sp,vC.a);}`);
+const shadP=mkP(`attribute vec3 aP;uniform mat4 uM;uniform vec3 uL;void main(){float t=max(0.,aP.y-.18)/max(uL.y,.25);gl_Position=uM*vec4(aP.x-uL.x*t,.185,aP.z-uL.z*t,1.);}`,`precision mediump float;uniform vec4 uC;void main(){gl_FragColor=uC;}`);
+const lineP=mkP(`attribute vec3 aP;uniform mat4 uM;void main(){gl_Position=uM*vec4(aP,1.);}`,`precision mediump float;uniform vec4 uC;void main(){gl_FragColor=uC;}`);
+const persp=(f,a,n,fa)=>{const t=1/Math.tan(f/2),nf=1/(n-fa);return new Float32Array([t/a,0,0,0,0,t,0,0,0,0,(fa+n)*nf,-1,0,0,2*fa*n*nf,0]);};
+const look=(e,c,u)=>{let zx=e[0]-c[0],zy=e[1]-c[1],zz=e[2]-c[2],zl=Math.hypot(zx,zy,zz)||1;zx/=zl;zy/=zl;zz/=zl;let xx=u[1]*zz-u[2]*zy,xy=u[2]*zx-u[0]*zz,xz=u[0]*zy-u[1]*zx,xl=Math.hypot(xx,xy,xz)||1;xx/=xl;xy/=xl;xz/=xl;let yx=zy*xz-zz*xy,yy=zz*xx-zx*xz,yz=zx*xy-zy*xx;return new Float32Array([xx,yx,zx,0,xy,yy,zy,0,xz,yz,zz,0,-(xx*e[0]+xy*e[1]+xz*e[2]),-(yx*e[0]+yy*e[1]+yz*e[2]),-(zx*e[0]+zy*e[1]+zz*e[2]),1]);};
+const mul=(a,b)=>{const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++)o[j*4+i]=a[i]*b[j*4]+a[4+i]*b[j*4+1]+a[8+i]*b[j*4+2]+a[12+i]*b[j*4+3];return o;};
+
+let gpu=null, sunAz=135, showCars=true, showTrees=true, showShadow=true, showWire=true;
+let cam={yaw:2.55, pitch:.48, dist:98, target:[0,3.5,0]};
+const aP=gl.getAttribLocation(mainP,"aP"),aN=gl.getAttribLocation(mainP,"aN"),aC=gl.getAttribLocation(mainP,"aC"),aS=gl.getAttribLocation(mainP,"aS");
+function disEx(){if(aN>=0)gl.disableVertexAttribArray(aN);if(aC>=0)gl.disableVertexAttribArray(aC);if(aS>=0)gl.disableVertexAttribArray(aS);}
+
+function rebuild(){
+  const g=buildAda(showCars,showTrees);
+  if(gpu)[gpu.oP,gpu.oN,gpu.oC,gpu.oS,gpu.sh,gpu.ln].forEach(b=>gl.deleteBuffer(b));
+  const mk=a=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);return b;};
+  gpu={oP:mk(g.o.p),oN:mk(g.o.n),oC:mk(g.o.c),oS:mk(g.o.s),oC0:g.o.cnt,sh:mk(g.sh.p),shC:g.sh.cnt,ln:mk(g.ln.p),lnC:g.ln.cnt};
+  draw();
+}
+function draw(){
+  if(!gpu)return;
+  const dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.floor(cv.clientWidth*dpr)),h=Math.max(1,Math.floor(cv.clientHeight*dpr));
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}
+  gl.viewport(0,0,w,h);
+  const lt=document.documentElement.classList.contains("light");
+  gl.clearColor(lt?.91:.09,lt?.93:.12,lt?.95:.15,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);
+  const eye=[cam.target[0]+cam.dist*Math.cos(cam.pitch)*Math.sin(cam.yaw),cam.target[1]+cam.dist*Math.sin(cam.pitch),cam.target[2]+cam.dist*Math.cos(cam.pitch)*Math.cos(cam.yaw)];
+  const mvp=mul(persp(38*Math.PI/180,w/h,.5,600),look(eye,cam.target,[0,1,0]));
+  const r=sunAz*Math.PI/180,sun=[Math.sin(r)*.72,.85,Math.cos(r)*.72];
+
+  gl.useProgram(mainP);
+  gl.uniformMatrix4fv(gl.getUniformLocation(mainP,"uM"),false,mvp);gl.uniform3fv(gl.getUniformLocation(mainP,"uL"),sun);gl.uniform3fv(gl.getUniformLocation(mainP,"uE"),eye);
+  gl.uniform3fv(gl.getUniformLocation(mainP,"uSky"),lt?[.82,.87,.96]:[.60,.70,.84]);gl.uniform3fv(gl.getUniformLocation(mainP,"uGnd"),lt?[.68,.62,.52]:[.34,.32,.28]);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gpu.oP);gl.enableVertexAttribArray(aP);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gpu.oN);gl.enableVertexAttribArray(aN);gl.vertexAttribPointer(aN,3,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gpu.oC);gl.enableVertexAttribArray(aC);gl.vertexAttribPointer(aC,4,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gpu.oS);gl.enableVertexAttribArray(aS);gl.vertexAttribPointer(aS,2,gl.FLOAT,false,0,0);
+  gl.drawArrays(gl.TRIANGLES,0,gpu.oC0);
+
+  if(showShadow && gpu.shC>0){
+    disEx(); gl.useProgram(shadP); const sp=gl.getAttribLocation(shadP,"aP");
+    gl.uniformMatrix4fv(gl.getUniformLocation(shadP,"uM"),false,mvp);gl.uniform3fv(gl.getUniformLocation(shadP,"uL"),sun);
+    gl.uniform4fv(gl.getUniformLocation(shadP,"uC"),lt?[.18,.18,.20,.22]:[.02,.03,.05,.40]);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gpu.sh);gl.enableVertexAttribArray(sp);gl.vertexAttribPointer(sp,3,gl.FLOAT,false,0,0);
+    gl.disable(gl.CULL_FACE);gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);
+    gl.drawArrays(gl.TRIANGLES,0,gpu.shC);gl.depthMask(true);gl.disable(gl.BLEND);
+  }
+  if(showWire && gpu.lnC>0){
+    disEx(); gl.useProgram(lineP); const lp=gl.getAttribLocation(lineP,"aP");
+    gl.uniformMatrix4fv(gl.getUniformLocation(lineP,"uM"),false,mvp);
+    gl.uniform4fv(gl.getUniformLocation(lineP,"uC"),lt?[.18,.14,.11,.28]:[.06,.05,.04,.45]);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gpu.ln);gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,3,gl.FLOAT,false,0,0);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.drawArrays(gl.LINES,0,gpu.lnC);gl.disable(gl.BLEND);
+  }
+}
+function setCam(k){
+  document.querySelectorAll(".cam-btn").forEach(b=>b.dataset.active=(b.dataset.cam===k)?"true":"false");
+  if(k==="iso")cam={yaw:2.55,pitch:.48,dist:98,target:[0,3.5,0]};
+  else if(k==="parking")cam={yaw:Math.PI-.22,pitch:.22,dist:64,target:[0,4.5,-10]};
+  else if(k==="garden")cam={yaw:.35,pitch:.30,dist:74,target:[0,3.5,8]};
+  else if(k==="street")cam={yaw:2.05,pitch:.12,dist:54,target:[-6,4.5,-15]};
+  else cam={yaw:0,pitch:1.52,dist:112,target:[0,0,0]};
+  draw();
+}
+let drg=null,lx=0,ly=0;
+cv.addEventListener("contextmenu",e=>e.preventDefault());
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);drg=(e.button===2||e.shiftKey)?"pan":"orbit";lx=e.clientX;ly=e.clientY;});
+cv.addEventListener("pointermove",e=>{if(!drg)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;if(drg==="orbit"){cam.yaw-=dx*.007;cam.pitch=Math.max(.04,Math.min(1.53,cam.pitch+dy*.006));}else{const s=cam.dist*.0014,rx=Math.cos(cam.yaw),rz=-Math.sin(cam.yaw);cam.target[0]-=rx*dx*s;cam.target[2]-=rz*dx*s;cam.target[1]=Math.max(0,cam.target[1]+dy*s);}draw();});
+cv.addEventListener("pointerup",()=>drg=null);
+cv.addEventListener("wheel",e=>{e.preventDefault();cam.dist=Math.max(18,Math.min(240,cam.dist*(1+e.deltaY*.001)));draw();},{passive:false});
+document.querySelectorAll(".cam-btn").forEach(b=>b.addEventListener("click",()=>setCam(b.dataset.cam)));
+document.getElementById("sunSlider").addEventListener("input",e=>{sunAz=Number(e.target.value);document.getElementById("sunVal").textContent=sunAz+"°";draw();});
+document.getElementById("carsToggle").addEventListener("change",e=>{showCars=e.target.checked;rebuild();});
+document.getElementById("treesToggle").addEventListener("change",e=>{showTrees=e.target.checked;rebuild();});
+document.getElementById("shadowToggle").addEventListener("change",e=>{showShadow=e.target.checked;draw();});
+document.getElementById("wireToggle").addEventListener("change",e=>{showWire=e.target.checked;draw();});
+window.addEventListener("resize",draw);window.addEventListener("themechange",draw);
+let pinchD=0;
+cv.addEventListener("touchstart",e=>{if(e.touches.length===2){pinchD=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);}},{passive:true});
+cv.addEventListener("touchmove",e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinchD>0){cam.dist=Math.max(18,Math.min(240,cam.dist*(pinchD/d)));draw();}pinchD=d;}},{passive:true});
+const qrModal=document.getElementById("qrModal"),qrInput=document.getElementById("qrUrlInput"),qrImg=document.getElementById("qrImg"),qrDl=document.getElementById("qrDl");
+function updateQr(){const u=qrInput.value.trim()||window.location.href;const src="https://api.qrserver.com/v1/create-qr-code/?size=420x420&data="+encodeURIComponent(u);qrImg.src=src;qrDl.href=src;}
+document.getElementById("qrBtn").addEventListener("click",()=>{if(!qrInput.value&&window.location.protocol.startsWith("http"))qrInput.value=window.location.href;updateQr();qrModal.classList.remove("hidden");});
+document.getElementById("qrClose").addEventListener("click",()=>qrModal.classList.add("hidden"));
+document.getElementById("qrGenBtn").addEventListener("click",updateQr);
+rebuild();
+</script>
+</body>
+</html>

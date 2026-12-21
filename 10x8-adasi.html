@@ -1,0 +1,256 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10×8 Yamaç Köy Adası — 3D Detaylı Model</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root { --background:#f4f5f7; --foreground:#14181f; --card:#ffffff; --border:#d8dde6; --primary:#2563eb; --primary-foreground:#ffffff; --secondary:#e7ebf2; --secondary-foreground:#1f2937; --muted-foreground:#5b6472; }
+    html, body { height: 100%; margin: 0; padding: 0; overflow: hidden; }
+    #viewport { touch-action: none; cursor: grab; }
+    #viewport:active { cursor: grabbing; }
+    .cam-btn[data-active="true"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased flex flex-col h-full select-none">
+
+  <header class="shrink-0 border-b border-[var(--border)] bg-[var(--card)] px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2 min-w-0">
+      <div class="w-2.5 h-2.5 rounded-full bg-[var(--primary)] shrink-0"></div>
+      <h1 class="text-sm font-semibold truncate">10×8 Yamaç Köy Adası — 3 Parsel · 3 × 2 Katlı Ev · 3 × 4'lü Otopark Cebi</h1>
+    </div>
+    <div class="flex items-center gap-1 overflow-x-auto py-0.5">
+      <button data-cam="iso" data-active="true" class="cam-btn text-xs px-2.5 py-1 rounded border border-[var(--border)] whitespace-nowrap">3D Yamaç</button>
+      <button data-cam="parking" class="cam-btn text-xs px-2.5 py-1 rounded border border-[var(--border)] whitespace-nowrap">Otopark &amp; Giriş</button>
+      <button data-cam="slope" class="cam-btn text-xs px-2.5 py-1 rounded border border-[var(--border)] whitespace-nowrap">Eğim Profili</button>
+      <button data-cam="garden" class="cam-btn text-xs px-2.5 py-1 rounded border border-[var(--border)] whitespace-nowrap">Arka Bahçe</button>
+      <button data-cam="top" class="cam-btn text-xs px-2.5 py-1 rounded border border-[var(--border)] whitespace-nowrap">Üstten Plan</button>
+    </div>
+  </header>
+
+  <div class="flex-1 min-h-0 flex flex-col md:flex-row relative">
+    <div class="flex-1 min-w-0 min-h-0 relative">
+      <canvas id="viewport" class="w-full h-full block"></canvas>
+      <div class="absolute bottom-3 left-3 right-3 md:right-auto bg-[var(--card)]/92 backdrop-blur border border-[var(--border)] rounded-lg px-3 py-2 shadow-sm flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
+        <label class="flex items-center gap-2">
+          <span class="text-[var(--muted-foreground)]">Güneş</span>
+          <input id="sunSlider" type="range" min="0" max="360" value="140" class="w-24 accent-[var(--primary)]" />
+          <span id="sunVal" class="font-mono w-8">140°</span>
+        </label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input id="carsToggle" type="checkbox" checked class="accent-[var(--primary)]" /><span>Araçlar</span></label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input id="treesToggle" type="checkbox" checked class="accent-[var(--primary)]" /><span>Ağaçlar</span></label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input id="shadowToggle" type="checkbox" checked class="accent-[var(--primary)]" /><span>Gölge</span></label>
+        <span class="text-[var(--muted-foreground)] hidden sm:inline">Sol: Döndür · Sağ: Kaydır · Tekerlek: Yakınlaş</span>
+      </div>
+    </div>
+
+    <aside class="w-full md:w-72 shrink-0 border-t md:border-t-0 md:border-l border-[var(--border)] bg-[var(--card)] overflow-y-auto p-3 space-y-3 text-xs">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-semibold">10×8 Köy Parsel Adası</h2>
+        <span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] font-medium">1:1 Ölçek</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <div class="p-2 rounded border border-[var(--border)] bg-[var(--background)]"><div class="text-[var(--muted-foreground)]">Konut Tipi</div><div class="font-semibold mt-0.5">3 × 10×8 (2 Kat)</div></div>
+        <div class="p-2 rounded border border-[var(--border)] bg-[var(--background)]"><div class="text-[var(--muted-foreground)]">Çatı</div><div class="font-semibold mt-0.5">Kırma Kiremit</div></div>
+        <div class="p-2 rounded border border-[var(--border)] bg-[var(--background)]"><div class="text-[var(--muted-foreground)]">Otopark</div><div class="font-semibold mt-0.5">3 × 4 = 12 Araç</div></div>
+        <div class="p-2 rounded border border-[var(--border)] bg-[var(--background)]"><div class="text-[var(--muted-foreground)]">Arazı Eğimi</div><div class="font-semibold mt-0.5">Yamaç (~4,5 m)</div></div>
+      </div>
+      <div class="space-y-1.5 border-t border-[var(--border)] pt-2.5 text-[var(--muted-foreground)]">
+        <div class="font-semibold text-[var(--foreground)]">Plan &amp; Cephe Detayları</div>
+        <ul class="list-disc pl-4 space-y-1 leading-relaxed">
+          <li><strong>3 Ayrı Parsel:</strong> Kavisli yol boyunca yayılan 3 parsel, alçak doğal köy taşı parsel duvarlarıyla ayrılmış.</li>
+          <li><strong>4'lü Otopark Cepleri:</strong> Her evin önündeki yoldan içeri gömülü 4 araçlık park cebi ve doğrudan bina girişine çıkan eğimli taş yaya yolu.</li>
+          <li><strong>10×8 Köy Evleri:</strong> 2 katlı, doğal taş subasman, şaşırtmalı köşe taşları, söveli ahşap pencereler, zeytin yeşili kepenkler, kiremitli giriş sundurması ve kırma kiremit çatı.</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+<script>
+const MAT={lime:[.94,.89,.80,1,.06],stone:[.60,.54,.45,1,.06],sove:[.87,.81,.71,1,.08],timD:[.37,.23,.14,1,.14],timW:[.53,.34,.20,1,.16],shut:[.35,.44,.34,1,.12],tile:[.71,.34,.22,1,.16],ridge:[.56,.25,.16,1,.14],iron:[.14,.15,.17,1,.45],glass:[.26,.39,.47,1,.90],frost:[.66,.73,.76,1,.35],lawn0:[.44,.62,.35,1,.04],lawn1:[.40,.57,.32,1,.04],road:[.30,.31,.34,1,.08],parkA:[.36,.37,.41,1,.08],cobble:[.81,.77,.69,1,.08],curb:[.64,.60,.54,1,.08],mark:[.95,.94,.91,1,.08],pblue:[.20,.45,.78,1,.08],c1:[.28,.50,.25,1,.06],c2:[.37,.56,.28,1,.06],tr:[.40,.28,.19,1,.05],cw:[.91,.91,.90,1,.65],cs:[.64,.66,.69,1,.75],cd:[.20,.23,.27,1,.70],cb:[.23,.37,.50,1,.70],base:[.88,.86,.82,1,.05],lamp:[.99,.92,.72,1,.50]};
+const tZ=(x,y)=>0.0;
+const rotP=(c,lx,ly,a)=>{const cs=Math.cos(a),sn=Math.sin(a);return[c[0]+lx*cs-ly*sn,c[1]+lx*sn+ly*cs];};
+
+function build(showCars,showTrees){
+  const oP=[],oN=[],oC=[],oS=[],shP=[];
+  const P3=(x,y,z)=>[x,z,-y];
+  function tri(mk,a,b,c,sh=false){const m=MAT[mk],ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;const nl=Math.hypot(nx,ny,nz)||1;nx/=nl;ny/=nl;nz/=nl;for(const v of[a,b,c]){oP.push(v[0],v[1],v[2]);oN.push(nx,ny,nz);oC.push(m[0],m[1],m[2],m[3]);oS.push(m[4]);}if(sh)shP.push(a[0],a[1],a[2],b[0],b[1],b[2],c[0],c[1],c[2]);}
+  const quad=(mk,a,b,c,d,sh=false)=>{tri(mk,a,b,c,sh);tri(mk,a,c,d,sh);};
+  function obox(mk,c,a,x0,x1,y0,y1,z0,z1,sh=false){
+    const p00=rotP(c,x0,y0,a),p10=rotP(c,x1,y0,a),p11=rotP(c,x1,y1,a),p01=rotP(c,x0,y1,a);
+    quad(mk,P3(p00[0],p00[1],z0),P3(p10[0],p10[1],z0),P3(p10[0],p10[1],z1),P3(p00[0],p00[1],z1),sh);
+    quad(mk,P3(p11[0],p11[1],z0),P3(p01[0],p01[1],z0),P3(p01[0],p01[1],z1),P3(p11[0],p11[1],z1),sh);
+    quad(mk,P3(p10[0],p10[1],z0),P3(p11[0],p11[1],z0),P3(p11[0],p11[1],z1),P3(p10[0],p10[1],z1),sh);
+    quad(mk,P3(p01[0],p01[1],z0),P3(p00[0],p00[1],z0),P3(p00[0],p00[1],z1),P3(p01[0],p01[1],z1),sh);
+    quad(mk,P3(p00[0],p00[1],z1),P3(p10[0],p10[1],z1),P3(p11[0],p11[1],z1),P3(p01[0],p01[1],z1),sh);
+    quad(mk,P3(p01[0],p01[1],z0),P3(p11[0],p11[1],z0),P3(p10[0],p10[1],z0),P3(p00[0],p00[1],z0),sh);
+  }
+  function ebox(mk,A,T,N,s0,s1,d0,d1,z0,z1,sh=false){
+    const p00=[A[0]+T[0]*s0+N[0]*d0,A[1]+T[1]*s0+N[1]*d0],p10=[A[0]+T[0]*s1+N[0]*d0,A[1]+T[1]*s1+N[1]*d0],p11=[A[0]+T[0]*s1+N[0]*d1,A[1]+T[1]*s1+N[1]*d1],p01=[A[0]+T[0]*s0+N[0]*d1,A[1]+T[1]*s0+N[1]*d1];
+    quad(mk,P3(p01[0],p01[1],z0),P3(p11[0],p11[1],z0),P3(p11[0],p11[1],z1),P3(p01[0],p01[1],z1),sh);
+    quad(mk,P3(p10[0],p10[1],z0),P3(p00[0],p00[1],z0),P3(p00[0],p00[1],z1),P3(p10[0],p10[1],z1),sh);
+    quad(mk,P3(p11[0],p11[1],z0),P3(p10[0],p10[1],z0),P3(p10[0],p10[1],z1),P3(p11[0],p11[1],z1),sh);
+    quad(mk,P3(p00[0],p00[1],z0),P3(p01[0],p01[1],z0),P3(p01[0],p01[1],z1),P3(p00[0],p00[1],z1),sh);
+    quad(mk,P3(p01[0],p01[1],z1),P3(p11[0],p11[1],z1),P3(p10[0],p10[1],z1),P3(p00[0],p00[1],z1),sh);
+    quad(mk,P3(p00[0],p00[1],z0),P3(p10[0],p10[1],z0),P3(p11[0],p11[1],z0),P3(p01[0],p01[1],z0),sh);
+  }
+  const wq=(mk,A,T,N,s0,s1,z0,z1,d,sh=false)=>{if(s1-s0<1e-3||z1-z0<1e-3)return;quad(mk,P3(A[0]+T[0]*s0+N[0]*d,A[1]+T[1]*s0+N[1]*d,z0),P3(A[0]+T[0]*s1+N[0]*d,A[1]+T[1]*s1+N[1]*d,z0),P3(A[0]+T[0]*s1+N[0]*d,A[1]+T[1]*s1+N[1]*d,z1),P3(A[0]+T[0]*s0+N[0]*d,A[1]+T[1]*s0+N[1]*d,z1),sh);};
+
+  const xMin=-27.5,xMax=28.5,yMin=-20.5,yMax=23.5,nx=32,ny=24,dx=(xMax-xMin)/nx,dy=(yMax-yMin)/ny,zBase=-1.5;
+  const cls=(x,y)=> (y <= -14.2 + (x + 20.0) * 0.26) ? 1 : 0;
+  for(let ix=0;ix<nx;ix++)for(let iy=0;iy<ny;iy++){
+    const x0=xMin+ix*dx,x1=x0+dx,y0=yMin+iy*dy,y1=y0+dy,c=cls((x0+x1)/2,(y0+y1)/2),off=c===1?.01:-.02;
+    quad(c===1?"road":((ix+iy)&1?"lawn1":"lawn0"),P3(x0,y0,tZ(x0,y0)+off),P3(x1,y0,tZ(x1,y0)+off),P3(x1,y1,tZ(x1,y1)+off),P3(x0,y1,tZ(x0,y1)+off));
+  }
+  for(let ix=0;ix<nx;ix++){const x0=xMin+ix*dx,x1=x0+dx;quad("base",P3(x0,yMin,zBase),P3(x1,yMin,zBase),P3(x1,yMin,tZ(x1,yMin)),P3(x0,yMin,tZ(x0,yMin)));quad("base",P3(x1,yMax,zBase),P3(x0,yMax,zBase),P3(x0,yMax,tZ(x0,yMax)),P3(x1,yMax,tZ(x1,yMax)));}
+  for(let iy=0;iy<ny;iy++){const y0=yMin+iy*dy,y1=y0+dy;quad("base",P3(xMax,y0,zBase),P3(xMax,y1,zBase),P3(xMax,y1,tZ(xMax,y1)),P3(xMax,y0,tZ(xMax,y0)));quad("base",P3(xMin,y1,zBase),P3(xMin,y0,zBase),P3(xMin,y0,tZ(xMin,y0)),P3(xMin,y1,tZ(xMin,y1)));}
+
+  function oramp(mk,c,a,x0,x1,y0,y1,z0B,z0T,z1B,z1T){
+    const a0=rotP(c,x0,y0,a),b0=rotP(c,x1,y0,a),b1=rotP(c,x1,y1,a),a1=rotP(c,x0,y1,a);
+    quad(mk,P3(a0[0],a0[1],z0T),P3(b0[0],b0[1],z0T),P3(b1[0],b1[1],z1T),P3(a1[0],a1[1],z1T));
+    quad(mk,P3(a1[0],a1[1],z1B),P3(b1[0],b1[1],z1B),P3(b0[0],b0[1],z0B),P3(a0[0],a0[1],z0B));
+    quad(mk,P3(a1[0],a1[1],z1B),P3(a0[0],a0[1],z0B),P3(a0[0],a0[1],z0T),P3(a1[0],a1[1],z1T));
+    quad(mk,P3(b0[0],b0[1],z0B),P3(b1[0],b1[1],z1B),P3(b1[0],b1[1],z1T),P3(b0[0],b0[1],z0T));
+    quad(mk,P3(a0[0],a0[1],z0B),P3(b0[0],b0[1],z0B),P3(b0[0],b0[1],z0T),P3(a0[0],a0[1],z0T));
+    quad(mk,P3(b1[0],b1[1],z1B),P3(a1[0],a1[1],z1B),P3(a1[0],a1[1],z1T),P3(b1[0],b1[1],z1T));
+  }
+  const houses=[[-16,2.5,26*Math.PI/180,["cw",null,"cs",null]],[1.5,8.5,17*Math.PI/180,[null,"cb","cd",null]],[19.5,12.2,5*Math.PI/180,["cs",null,null,"cw"]]];
+  for(const[hx,hy,ang,cars]of houses){
+    const hc=[hx,hy],zG=tZ(hx,hy),pT=zG+.55,bT=pT+6,rD=.22;
+    obox("cobble",hc,ang,-5.3,5.3,-6.3,6.3,zG-.35,zG+.16);
+    obox("curb",hc,ang,-5.48,-5.3,-6.48,6.48,zG-.35,zG+.17);obox("curb",hc,ang,5.3,5.48,-6.48,6.48,zG-.35,zG+.17);
+    obox("curb",hc,ang,-5.3,5.3,6.3,6.48,zG-.35,zG+.17);
+    obox("curb",hc,ang,-5.3,-1.1,-6.48,-6.3,zG-.35,zG+.17);obox("curb",hc,ang,1.1,5.3,-6.48,-6.3,zG-.35,zG+.17);
+    obox("stone",hc,ang,-4.06,4.06,-5.06,5.06,zG-1.4,pT,true);
+    obox("sove",hc,ang,-4.08,4.08,-5.08,5.08,pT-.06,pT+.03);
+    obox("timD",hc,ang,-3.76,3.76,-4.76,4.76,pT,bT);
+    obox("timD",hc,ang,-4.06,4.06,-5.06,5.06,pT+2.86,pT+3.03);
+    const vs=[rotP(hc,-4,-5,ang),rotP(hc,4,-5,ang),rotP(hc,4,5,ang),rotP(hc,-4,5,ang)];
+    const eO=[[[3.5,4.5,"e"]],[[1.5,3.3,"b"],[4.75,5.45,"s"],[6.4,7.8,"k"],[8.9,9.45,"w"]],[[1.4,3.2,"l"]],[[1.5,3.3,"b"],[5.2,7,"l"],[7.8,9.3,"l"]]];
+    for(let ei=0;ei<4;ei++){
+      const A=vs[ei],C=vs[(ei+1)%4],len=Math.hypot(C[0]-A[0],C[1]-A[1]),T=[(C[0]-A[0])/len,(C[1]-A[1])/len],N=[T[1],-T[0]];
+      for(let f=0;f<2;f++){
+        const fz0=pT+f*3,fz1=fz0+3;let cur=0;
+        for(const[s0,s1,k]of eO[ei]){
+          const ow=s1-s0;if(s0>cur+1e-3)wq("lime",A,T,N,cur,s0,fz0,fz1,0,true);
+          let oz0=fz0+.9,oz1=fz0+2.38,bl=false,ba=false,dr=false;
+          if(k==="l"){oz0=fz0+.16;oz1=fz0+2.42;bl=true;}else if(k==="w"){oz0=fz0+1.75;oz1=fz0+2.34;ba=true;}else if(k==="s"){oz0=fz0+.4;oz1=fz0+2.6;}
+          else if(k==="e"){if(f===0){oz0=fz0;oz1=fz0+2.45;dr=true;}else{oz0=fz0+.85;oz1=fz0+2.38;}}
+          if(oz0>fz0+1e-3)wq("lime",A,T,N,s0,s1,fz0,oz0,0,true);if(fz1>oz1+1e-3)wq("lime",A,T,N,s0,s1,oz1,fz1,0,true);
+          const sv=.12;ebox("sove",A,T,N,s0-sv,s0,0,.04,oz0,oz1+sv);ebox("sove",A,T,N,s1,s1+sv,0,.04,oz0,oz1+sv);ebox("sove",A,T,N,s0-sv-.04,s1+sv+.04,0,.06,oz1,oz1+sv+.04);
+          ebox("timD",A,T,N,s0,s0+.07,-rD+.02,-rD+.11,oz0,oz1);ebox("timD",A,T,N,s1-.07,s1,-rD+.02,-rD+.11,oz0,oz1);ebox("timD",A,T,N,s0,s1,-rD+.02,-rD+.11,oz1-.07,oz1);
+          if(dr){
+            ebox("timW",A,T,N,s0+.07,s1-.07,-rD+.03,-rD+.09,oz0,oz0+2);ebox("glass",A,T,N,s0+.07,s1-.07,-rD+.04,-rD+.07,oz0+2.04,oz1-.07);
+            const zWT=oz1+.52,zO=zWT-.36,pr=1.25,w0=[A[0]+T[0]*(s0-.5),A[1]+T[1]*(s0-.5)],w1=[A[0]+T[0]*(s1+.5),A[1]+T[1]*(s1+.5)],o0=[w0[0]+N[0]*pr,w0[1]+N[1]*pr],o1=[w1[0]+N[0]*pr,w1[1]+N[1]*pr];
+            quad("tile",P3(o0[0],o0[1],zO+.1),P3(o1[0],o1[1],zO+.1),P3(w1[0],w1[1],zWT+.1),P3(w0[0],w0[1],zWT+.1),true);
+            ebox("stone",A,T,N,s0-.38,s1+.38,.04,1.2,zG,pT);
+          }else{
+            ebox("timD",A,T,N,s0,s1,-rD+.02,-rD+.11,oz0,oz0+.07);ebox(ba?"frost":"glass",A,T,N,s0+.07,s1-.07,-rD+.04,-rD+.07,oz0+.07,oz1-.07);
+            if(!ba&&!bl&&ow>=.95&&ow<=2.2){const shW=Math.min(.52,ow*.36);if(s0-sv-shW>.15)ebox("shut",A,T,N,s0-sv-shW,s0-sv-.02,.02,.08,oz0+.02,oz1-.02);if(s1+sv+shW<len-.15)ebox("shut",A,T,N,s1+sv+.02,s1+sv+shW,.02,.08,oz0+.02,oz1-.02);}
+            if(bl){const rT=oz0+.98;ebox("sove",A,T,N,s0-.12,s1+.12,-rD+.04,.18,oz0-.08,oz0+.04);ebox("iron",A,T,N,s0-.04,s1+.04,.06,.13,rT-.04,rT+.02);for(let pk=0;pk<=6;pk++){const ps=s0+ow*pk/6;ebox("iron",A,T,N,ps-.015,ps+.015,.08,.11,oz0+.04,rT);}}
+          }
+          cur=s1;
+        }
+        if(len>cur+1e-3)wq("lime",A,T,N,cur,len,fz0,fz1,0,true);
+      }
+    }
+    const ex0=-4.62,ex1=4.62,ey0=-5.62,ey1=5.62,zE=bT,zR=bT+2.25;
+    obox("timD",hc,ang,ex0,ex1,ey0,ey1,zE-.22,zE,true);
+    const c00=rotP(hc,ex0,ey0,ang),c10=rotP(hc,ex1,ey0,ang),c11=rotP(hc,ex1,ey1,ang),c01=rotP(hc,ex0,ey1,ang),rS=rotP(hc,0,ey0+3.6,ang),rN=rotP(hc,0,ey1-3.6,ang);
+    tri("tile",P3(c00[0],c00[1],zE),P3(c10[0],c10[1],zE),P3(rS[0],rS[1],zR),true);tri("tile",P3(c11[0],c11[1],zE),P3(c01[0],c01[1],zE),P3(rN[0],rN[1],zR),true);
+    quad("tile",P3(c10[0],c10[1],zE),P3(c11[0],c11[1],zE),P3(rN[0],rN[1],zR),P3(rS[0],rS[1],zR),true);quad("tile",P3(c01[0],c01[1],zE),P3(c00[0],c00[1],zE),P3(rS[0],rS[1],zR),P3(rN[0],rN[1],zR),true);
+    obox("ridge",hc,ang,-.14,.14,ey0+3.5,ey1-3.5,zR-.05,zR+.14);
+
+    // Clean U-shaped parking sidewalk + seamless ramp directly into house apron
+    const bayC=rotP(hc,0,-14.2,ang), bz=tZ(bayC[0],bayC[1]), bayW=10.8, bayD=5.4, swW=1.45, cb=.18;
+    const hw=bayW*.5, hd=bayD*.5, zBT=bz+.045, zST=bz+.20, zSB=bz-.55, wkH=1.10;
+    obox("parkA",bayC,ang,-hw,hw,-hd-1.8,hd,bz-.45,zBT);
+    obox("cobble",bayC,ang,-hw-swW+cb,-hw-cb,-hd+cb,hd+swW-cb,zSB,zST);
+    obox("curb",bayC,ang,-hw-swW,-hw-swW+cb,-hd,hd+swW,zSB,zST+.01);
+    obox("curb",bayC,ang,-hw-cb,-hw,-hd,hd+cb,zSB,zST+.01);
+    obox("curb",bayC,ang,-hw-swW+cb,-hw-cb,-hd,-hd+cb,zSB,zST+.01);
+    obox("cobble",bayC,ang,hw+cb,hw+swW-cb,-hd+cb,hd+swW-cb,zSB,zST);
+    obox("curb",bayC,ang,hw+swW-cb,hw+swW,-hd,hd+swW,zSB,zST+.01);
+    obox("curb",bayC,ang,hw,hw+cb,-hd,hd+cb,zSB,zST+.01);
+    obox("curb",bayC,ang,hw+cb,hw+swW-cb,-hd,-hd+cb,zSB,zST+.01);
+    obox("cobble",bayC,ang,-hw-cb,-wkH,hd+cb,hd+swW-cb,zSB,zST);
+    obox("curb",bayC,ang,-hw,-wkH,hd,hd+cb,zSB,zST+.01);
+    obox("curb",bayC,ang,-hw-swW+cb,-wkH-cb,hd+swW-cb,hd+swW,zSB,zST+.01);
+    obox("cobble",bayC,ang,-wkH,wkH,hd+cb,hd+swW,zSB,zST);
+    obox("curb",bayC,ang,-wkH,wkH,hd,hd+cb,zSB,zST+.01);
+    obox("cobble",bayC,ang,wkH,hw+cb,hd+cb,hd+swW-cb,zSB,zST);
+    obox("curb",bayC,ang,wkH,hw,hd,hd+cb,zSB,zST+.01);
+    obox("curb",bayC,ang,wkH+cb,hw+swW-cb,hd+swW-cb,hd+swW,zSB,zST+.01);
+    for(let lx=-hw+.4;lx<hw-.4;lx+=1.4) obox("mark",bayC,ang,lx,lx+.7,-hd-.06,-hd+.06,zBT,zBT+.018);
+    const stallW=(bayW-.4)/4;
+    for(let s=0;s<=4;s++){const sx=-hw+.2+s*stallW;obox("mark",bayC,ang,sx-.07,sx+.07,-hd+.15,hd-.15,zBT,zBT+.02);}
+    for(let s=0;s<4;s++){
+      const scx=-hw+.2+(s+.5)*stallW;
+      obox("curb",bayC,ang,scx-.85,scx+.85,hd-.88,hd-.68,zBT,zBT+.13);
+      obox("mark",bayC,ang,scx-.75,scx+.75,hd-.86,hd-.70,zBT+.13,zBT+.145);
+      if(s===0){obox("pblue",bayC,ang,scx-.52,scx+.52,-.52,.52,zBT,zBT+.018);obox("mark",bayC,ang,scx-.26,scx+.26,-.26,.26,zBT+.018,zBT+.025);}
+      if(showCars&&cars[s]){const cp=rotP(bayC,scx,-.15,ang);obox(cars[s],cp,ang,-.88,.88,-2.05,2.05,bz+.26,bz+.86,true);obox("glass",cp,ang,-.74,.74,-.95,1.05,bz+.86,bz+1.36,true);obox(cars[s],cp,ang,-.72,.72,-.82,.92,bz+1.34,bz+1.42);}
+    }
+    obox("cobble",hc,ang,-wkH,wkH,-10.05,-6.30,zSB,zST);
+    obox("curb",hc,ang,-wkH-cb,-wkH,-10.05,-6.30,zSB,zST+.01);
+    obox("curb",hc,ang,wkH,wkH+cb,-10.05,-6.30,zSB,zST+.01);
+  }
+  if(showTrees){
+    for(const[tx,ty,r,h,alt]of[[-23.5,-1.5,2.1,5.5,0],[-22.5,7,2.3,6.2,1],[-18,11.8,2.4,6.4,0],[-11.5,11,2.1,5.6,1],[-9.5,2.5,2,5.2,0],[-10.5,-5,1.9,5,1],[-5,6,2.2,5.8,1],[-4.5,14.5,2.4,6.5,0],[1.5,17.5,2.3,6.1,1],[7.5,16.5,2.1,5.6,0],[8.5,8.5,2,5.4,1],[7,.5,1.9,5,0],[13.5,11,2.2,5.9,0],[14.5,19.2,2.4,6.4,1],[20.5,20.5,2.3,6.2,0],[25.5,18,2.1,5.7,1],[25.8,10.5,2.2,5.9,0],[25.5,3.5,2,5.3,1]]){
+      const zb=tZ(tx,ty),seg=8,tr=.18,th=h*.38,cm=alt?"c2":"c1";
+      for(let i=0;i<seg;i++){const a0=i*Math.PI*2/seg,a1=(i+1)*Math.PI*2/seg;quad("tr",P3(tx+tr*Math.cos(a0),ty+tr*Math.sin(a0),zb),P3(tx+tr*Math.cos(a1),ty+tr*Math.sin(a1),zb),P3(tx+tr*.7*Math.cos(a1),ty+tr*.7*Math.sin(a1),zb+th),P3(tx+tr*.7*Math.cos(a0),ty+tr*.7*Math.sin(a0),zb+th));const z0=zb+th*.85,z1=zb+th+(h-th)*.38,z2=zb+th+(h-th)*.74,zT=zb+h,r2=r*.72;const p10=P3(tx+r*Math.cos(a0),ty+r*Math.sin(a0),z1),p11=P3(tx+r*Math.cos(a1),ty+r*Math.sin(a1),z1),p20=P3(tx+r2*Math.cos(a0),ty+r2*Math.sin(a0),z2),p21=P3(tx+r2*Math.cos(a1),ty+r2*Math.sin(a1),z2);tri(cm,P3(tx,ty,z0),p11,p10,true);quad(cm,p10,p11,p21,p20,true);tri(cm,p20,p21,P3(tx,ty,zT),true);}
+    }
+  }
+  return{o:{p:new Float32Array(oP),n:new Float32Array(oN),c:new Float32Array(oC),s:new Float32Array(oS),cnt:oP.length/3},sh:{p:new Float32Array(shP),cnt:shP.length/3}};
+}
+
+const cv=document.getElementById("viewport"),gl=cv.getContext("webgl",{antialias:true});
+const mkP=(vs,fs)=>{const p=gl.createProgram(),c=(t,s)=>{const sh=gl.createShader(t);gl.shaderSource(sh,s);gl.compileShader(sh);return sh;};gl.attachShader(p,c(gl.VERTEX_SHADER,vs));gl.attachShader(p,c(gl.FRAGMENT_SHADER,fs));gl.linkProgram(p);return p;};
+const mainP=mkP(`attribute vec3 aP,aN;attribute vec4 aC;attribute float aS;uniform mat4 uM;varying vec3 vN,vW;varying vec4 vC;varying float vS;void main(){vW=aP;vN=aN;vC=aC;vS=aS;gl_Position=uM*vec4(aP,1.);}`,`precision mediump float;uniform vec3 uL,uE,uSky,uGnd;varying vec3 vN,vW;varying vec4 vC;varying float vS;void main(){vec3 N=normalize(vN),L=normalize(uL),V=normalize(uE-vW);float ndl=max(dot(N,L),0.),bnc=max(dot(N,normalize(vec3(-L.x,.35,-L.z))),0.)*.18;vec3 col=vC.rgb*(mix(uGnd,uSky,N.y*.5+.5)*.50+vec3(1.,.95,.86)*(ndl*.74+bnc));vec3 H=normalize(L+V);float sp=pow(max(dot(N,H),0.),mix(12.,88.,vS))*vS*.48;gl_FragColor=vec4(col+vec3(1.,.95,.86)*sp,vC.a);}`);
+const persp=(f,a,n,fa)=>{const t=1/Math.tan(f/2),nf=1/(n-fa);return new Float32Array([t/a,0,0,0,0,t,0,0,0,0,(fa+n)*nf,-1,0,0,2*fa*n*nf,0]);};
+const look=(e,c,u)=>{let zx=e[0]-c[0],zy=e[1]-c[1],zz=e[2]-c[2],zl=Math.hypot(zx,zy,zz)||1;zx/=zl;zy/=zl;zz/=zl;let xx=u[1]*zz-u[2]*zy,xy=u[2]*zx-u[0]*zz,xz=u[0]*zy-u[1]*zx,xl=Math.hypot(xx,xy,xz)||1;xx/=xl;xy/=xl;xz/=xl;let yx=zy*xz-zz*xy,yy=zz*xx-zx*xz,yz=zx*xy-zy*xx;return new Float32Array([xx,yx,zx,0,xy,yy,zy,0,xz,yz,zz,0,-(xx*e[0]+xy*e[1]+xz*e[2]),-(yx*e[0]+yy*e[1]+yz*e[2]),-(zx*e[0]+zy*e[1]+zz*e[2]),1]);};
+const mul=(a,b)=>{const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<4;j++)o[j*4+i]=a[i]*b[j*4]+a[4+i]*b[j*4+1]+a[8+i]*b[j*4+2]+a[12+i]*b[j*4+3];return o;};
+
+let gpu=null,sunAz=140,showCars=true,showTrees=true,cam={yaw:0.55,pitch:0.46,dist:86,target:[0,4,-4]};
+const aP=gl.getAttribLocation(mainP,"aP"),aN=gl.getAttribLocation(mainP,"aN"),aC=gl.getAttribLocation(mainP,"aC"),aS=gl.getAttribLocation(mainP,"aS");
+function rebuild(){const g=build(showCars,showTrees);if(gpu)[gpu.oP,gpu.oN,gpu.oC,gpu.oS].forEach(b=>gl.deleteBuffer(b));const mk=a=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);return b;};gpu={oP:mk(g.o.p),oN:mk(g.o.n),oC:mk(g.o.c),oS:mk(g.o.s),cnt:g.o.cnt};draw();}
+function draw(){
+  if(!gpu)return;const dpr=Math.min(window.devicePixelRatio||1,2),w=Math.max(1,Math.floor(cv.clientWidth*dpr)),h=Math.max(1,Math.floor(cv.clientHeight*dpr));
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}gl.viewport(0,0,w,h);
+  const lt=document.documentElement.classList.contains("light");gl.clearColor(lt?.91:.09,lt?.93:.12,lt?.95:.15,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.enable(gl.DEPTH_TEST);gl.enable(gl.CULL_FACE);
+  const eye=[cam.target[0]+cam.dist*Math.cos(cam.pitch)*Math.sin(cam.yaw),cam.target[1]+cam.dist*Math.sin(cam.pitch),cam.target[2]+cam.dist*Math.cos(cam.pitch)*Math.cos(cam.yaw)];
+  const mvp=mul(persp(38*Math.PI/180,w/h,.5,600),look(eye,cam.target,[0,1,0])),r=sunAz*Math.PI/180,sun=[Math.sin(r)*.72,.85,Math.cos(r)*.72];
+  gl.useProgram(mainP);gl.uniformMatrix4fv(gl.getUniformLocation(mainP,"uM"),false,mvp);gl.uniform3fv(gl.getUniformLocation(mainP,"uL"),sun);gl.uniform3fv(gl.getUniformLocation(mainP,"uE"),eye);
+  gl.uniform3fv(gl.getUniformLocation(mainP,"uSky"),lt?[.82,.87,.96]:[.60,.70,.84]);gl.uniform3fv(gl.getUniformLocation(mainP,"uGnd"),lt?[.68,.62,.52]:[.34,.32,.28]);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gpu.oP);gl.enableVertexAttribArray(aP);gl.vertexAttribPointer(aP,3,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gpu.oN);gl.enableVertexAttribArray(aN);gl.vertexAttribPointer(aN,3,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gpu.oC);gl.enableVertexAttribArray(aC);gl.vertexAttribPointer(aC,4,gl.FLOAT,false,0,0);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gpu.oS);gl.enableVertexAttribArray(aS);gl.vertexAttribPointer(aS,1,gl.FLOAT,false,0,0);
+  gl.drawArrays(gl.TRIANGLES,0,gpu.cnt);
+}
+function setCam(k){
+  document.querySelectorAll(".cam-btn").forEach(b=>b.dataset.active=(b.dataset.cam===k)?"true":"false");
+  if(k==="iso")cam={yaw:.55,pitch:.46,dist:86,target:[0,4,-4]};
+  else if(k==="parking")cam={yaw:.25,pitch:.22,dist:56,target:[1,4,-2]};
+  else if(k==="slope")cam={yaw:1.57,pitch:.10,dist:74,target:[0,4,-4]};
+  else if(k==="garden")cam={yaw:2.85,pitch:.34,dist:68,target:[0,5,-10]};
+  else cam={yaw:0,pitch:1.52,dist:92,target:[0,0,-2]};
+  draw();
+}
+let drg=null,lx=0,ly=0;cv.addEventListener("contextmenu",e=>e.preventDefault());
+cv.addEventListener("pointerdown",e=>{cv.setPointerCapture(e.pointerId);drg=(e.button===2||e.shiftKey)?"pan":"orbit";lx=e.clientX;ly=e.clientY;});
+cv.addEventListener("pointermove",e=>{if(!drg)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;if(drg==="orbit"){cam.yaw-=dx*.007;cam.pitch=Math.max(.04,Math.min(1.53,cam.pitch+dy*.006));}else{const s=cam.dist*.0014,rx=Math.cos(cam.yaw),rz=-Math.sin(cam.yaw);cam.target[0]-=rx*dx*s;cam.target[2]-=rz*dx*s;cam.target[1]=Math.max(0,cam.target[1]+dy*s);}draw();});
+cv.addEventListener("pointerup",()=>drg=null);cv.addEventListener("wheel",e=>{e.preventDefault();cam.dist=Math.max(18,Math.min(220,cam.dist*(1+e.deltaY*.001)));draw();},{passive:false});
+document.querySelectorAll(".cam-btn").forEach(b=>b.addEventListener("click",()=>setCam(b.dataset.cam)));
+document.getElementById("sunSlider").addEventListener("input",e=>{sunAz=Number(e.target.value);document.getElementById("sunVal").textContent=sunAz+"°";draw();});
+document.getElementById("carsToggle").addEventListener("change",e=>{showCars=e.target.checked;rebuild();});
+document.getElementById("treesToggle").addEventListener("change",e=>{showTrees=e.target.checked;rebuild();});
+let pinchD=0;
+cv.addEventListener("touchstart",e=>{if(e.touches.length===2){pinchD=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);}},{passive:true});
+cv.addEventListener("touchmove",e=>{if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);if(pinchD>0){cam.dist=Math.max(18,Math.min(220,cam.dist*(pinchD/d)));draw();}pinchD=d;}},{passive:true});
+window.addEventListener("resize",draw);window.addEventListener("themechange",draw);rebuild();
+</script>
+</body>
+</html>
